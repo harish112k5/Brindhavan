@@ -32,7 +32,7 @@ export function PublicLayout() {
           <Link to="/" onClick={() => setMenuOpen(false)} className="min-w-0 shrink">
             <BrandLogo />
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-stone-700 md:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-stone-700 lg:flex">
             <Link to="/properties" className="transition hover:text-forest">{t('nav.stays')}</Link>
             <Link to="/memberships" className="transition hover:text-forest">{t('nav.membership')}</Link>
             <Link to="/events" className="transition hover:text-forest">{t('nav.events')}</Link>
@@ -49,7 +49,7 @@ export function PublicLayout() {
             >
               {lang === 'en' ? 'தமிழ்' : 'EN'}
             </button>
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-3 whitespace-nowrap lg:flex">
               {user ? (
                 <>
                   <button onClick={handleDashboard} className="btn-outline py-2">
@@ -79,7 +79,7 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-300 bg-white text-forest md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-300 bg-white text-forest lg:hidden"
               aria-label="Toggle navigation menu"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -89,7 +89,7 @@ export function PublicLayout() {
 
         {/* Mobile Dropdown Menu */}
         {menuOpen && (
-          <div className="border-t border-stone-200 bg-ivory px-4 py-4 shadow-md md:hidden">
+          <div className="border-t border-stone-200 bg-ivory px-4 py-4 shadow-md lg:hidden">
             <nav className="flex flex-col space-y-1 text-sm font-medium text-stone-800">
               <Link to="/properties" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-linen">{t('nav.stays')}</Link>
               <Link to="/memberships" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-linen">{t('nav.membership')}</Link>

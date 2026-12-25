@@ -38,7 +38,13 @@ api.interceptors.request.use((config) => {
 let refreshing: Promise<string | null> | null = null;
 
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    const ct = String(res.headers?.['content-type'] ?? '');
+    if (ct.includes('text/html') && typeof res.data === 'string' && res.data.trim().startsWith('<!doctype html')) {
+      return Promise.reject(new Error('API backend is not connected yet.'));
+    }
+    return res;
+  },
   async (err) => {
     const original = err.config;
     if (err.response?.status === 401 && !original?._retry && !original?.url?.includes('/auth/')) {

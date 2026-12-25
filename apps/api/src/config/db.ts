@@ -12,6 +12,4 @@ export const prisma: PrismaClient =
     log: env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
   });
 
-if (env.NODE_ENV !== 'production') {
-  global.__brindhavanPrisma = prisma;
-}
+global.__brindhavanPrisma = prisma;
