@@ -1,0 +1,27 @@
+{
+  "name": "brindhavan-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Brindhavan membership-based property booking, resort management, and event booking platform",
+  "workspaces": [
+    "packages/shared-contracts",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@brindhavan/shared-contracts && npm run build --workspace=@brindhavan/api && npm run build --workspace=@brindhavan/web",
+    "build:contracts": "npm run build --workspace=@brindhavan/shared-contracts",
+    "build:api": "npm run build --workspace=@brindhavan/api",
+    "build:web": "npm run build --workspace=@brindhavan/web",
+    "dev:api": "npm run dev --workspace=@brindhavan/api",
+    "dev:web": "npm run dev --workspace=@brindhavan/web",
+    "test:api": "npm run test --workspace=@brindhavan/api",
+    "test:web": "npm run test --workspace=@brindhavan/web",
+    "prisma:generate": "npm run prisma:generate --workspace=@brindhavan/api",
+    "prisma:migrate": "npm run prisma:migrate --workspace=@brindhavan/api",
+    "prisma:seed": "npm run prisma:seed --workspace=@brindhavan/api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
