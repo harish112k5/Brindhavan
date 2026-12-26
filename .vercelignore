@@ -5,8 +5,9 @@ node_modules
 *.env
 docs
 sampleproject
-uploads
-backups
+/uploads
+/backups
+/apps/api/uploads
 apps/mobile
 apps/web/dist
 apps/api/dist
